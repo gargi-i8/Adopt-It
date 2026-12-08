@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopt a Habit | Adopt-It</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="habits">
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Adopt-It</span></a>
+      <p class="tz-badge" id="tz-badge">Timezone: not set</p>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html">Home</a>
+        <a href="habits.html" aria-current="page">Adopt a Habit</a>
+        <a href="dashboard.html">30-Day Dashboard</a>
+        <a href="focus-room.html">Focus Room</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Choose a 30-day micro-habit</h1>
+    <section>
+      <div class="habit-cards" id="habit-cards"></div>
+    </section>
+
+    <section>
+      <h2>Adopt this habit and find a partner</h2>
+      <form id="adopt-form" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name">
+            <p class="error" id="error-name"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <p class="error" id="error-email"></p>
+          </div>
+          <div class="field">
+            <label for="timezone">Timezone</label>
+            <select id="timezone" name="timezone"><option value="">Choose your timezone</option></select>
+            <p class="error" id="error-timezone"></p>
+          </div>
+          <div class="field">
+            <label for="habit">Habit</label>
+            <select id="habit" name="habit"><option value="">Choose a habit</option></select>
+            <p class="error" id="error-habit"></p>
+          </div>
+          <div class="field full">
+            <label for="goal">Daily task goal</label>
+            <input type="text" id="goal" name="goal" placeholder="For example: Solve 2 DSA problems">
+            <p class="error" id="error-goal"></p>
+          </div>
+        </div>
+        <button type="submit" class="button">Adopt habit and find partner</button>
+        <div id="form-message" class="message" role="status" hidden></div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Adopt-It | 30-Day Accountability Platform | <a href="https://github.com/gargi-i8/Adopt-It">GitHub</a> | &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

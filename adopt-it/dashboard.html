@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day Dashboard | Adopt-It</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Adopt-It</span></a>
+      <p class="tz-badge" id="tz-badge">Timezone: not set</p>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html">Home</a>
+        <a href="habits.html">Adopt a Habit</a>
+        <a href="dashboard.html" aria-current="page">30-Day Dashboard</a>
+        <a href="focus-room.html">Focus Room</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="empty-state" class="card" hidden>
+      <h1>No habit yet</h1>
+      <p>Adopt a 30-day habit first, then your streak dashboard will appear here.</p>
+      <a class="button" href="habits.html">Adopt a habit</a>
+    </section>
+
+    <div id="dashboard-content" hidden>
+      <section class="card">
+        <div class="summary">
+          <h1 id="habit-title">Active habit</h1>
+          <p id="streak-text"></p>
+        </div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <p id="reminder-status"></p>
+      </section>
+
+      <section>
+        <h2>Daily check-in status</h2>
+        <div class="status-grid">
+          <article class="card">
+            <h3>Your progress</h3>
+            <p id="your-status"></p>
+            <p id="your-goal"></p>
+            <button type="button" class="button" id="done-button">Mark today done</button>
+            <a class="button secondary" href="focus-room.html">Go to focus room</a>
+          </article>
+          <article class="card">
+            <h3 id="partner-name"></h3>
+            <p id="partner-status"></p>
+            <button type="button" class="button" id="nudge-button">Send quick nudge</button>
+            <p id="nudge-message" role="status"></p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>30-day streak calendar</h2>
+        <ol class="calendar" id="calendar"></ol>
+        <p class="legend">Yellow = done. Dashed = today. Pink = missed. Plain = upcoming.</p>
+        <div class="demo-tools">
+          <p>Demo tools for the review:
+            <button type="button" id="next-day-button">Pretend a day passed</button>
+            <button type="button" id="reset-button">Start over</button></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Adopt-It | 30-Day Accountability Platform | <a href="https://github.com/gargi-i8/Adopt-It">GitHub</a> | &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

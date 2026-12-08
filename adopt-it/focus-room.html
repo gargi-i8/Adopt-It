@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Room | Adopt-It</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="focus-room">
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Adopt-It</span></a>
+      <p class="tz-badge" id="tz-badge">Timezone: not set</p>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <div class="wrap">
+        <a href="index.html">Home</a>
+        <a href="habits.html">Adopt a Habit</a>
+        <a href="dashboard.html">30-Day Dashboard</a>
+        <a href="focus-room.html" aria-current="page">Focus Room</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>1-on-1 focus room</h1>
+    <section class="card">
+      <h2>Camera-on work session</h2>
+      <div class="timer-bar">
+        <p class="timer-display" id="timer-display" role="timer">50:00</p>
+        <div>
+          <div class="length-options" role="group" aria-label="Session length">
+            <button type="button" class="button secondary" data-minutes="25" aria-pressed="false">25 min</button>
+            <button type="button" class="button secondary" data-minutes="50" aria-pressed="true">50 min</button>
+          </div>
+          <div class="timer-buttons">
+            <button type="button" class="button" id="start-button">Start</button>
+            <button type="button" class="button secondary" id="reset-timer-button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Focus workspace</h2>
+      <div class="workspace">
+        <article class="card">
+          <h3>You</h3>
+          <p>Camera preview comes in the next stage.</p>
+          <p class="goal-banner" id="your-goal">Goal: adopt a habit to set your goal</p>
+        </article>
+        <article class="card">
+          <h3 id="partner-name">Partner</h3>
+          <p>Sample partner panel.</p>
+          <p class="goal-banner" id="partner-goal">Goal: not paired yet</p>
+        </article>
+      </div>
+      <div class="control-row">
+        <button type="button" class="button secondary" id="mic-button">Mute Mic</button>
+        <button type="button" class="button secondary" id="cam-button">Turn Off Cam</button>
+        <button type="button" class="button" id="log-button">Complete and log check-in</button>
+      </div>
+      <p id="session-message" role="status"></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Adopt-It | 30-Day Accountability Platform | <a href="https://github.com/gargi-i8/Adopt-It">GitHub</a> | &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
