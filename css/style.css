@@ -1,0 +1,506 @@
+
+/* Main CSS file for Adopt-It */
+
+/* Colors */
+:root {
+  --ink: #16212b;
+  --ink-soft: #4a5a66;
+  --paper: #f3f6f5;
+  --card: #ffffff;
+  --line: #cdd8d4;
+  --accent: #0b6e5f;
+  --accent-dark: #084e43;
+  --stamp: #f2b632;
+  --miss: #e9d2cd;
+  --error: #b3261e;
+
+  --radius: 10px;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+  --font-head: Georgia, serif;
+}
+
+/* Basic styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.3rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 1em;
+  max-width: 62ch;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+/* Page layout */
+.wrap {
+  width: min(1040px, 92%);
+  margin: 0 auto;
+}
+
+main.wrap {
+  padding: 2rem 0 3rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+
+/* Header */
+.site-header {
+  background: var(--ink);
+  color: white;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: bold;
+}
+
+.tz-badge {
+  margin: 0;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid #5f7584;
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+
+/* Navigation */
+.site-nav {
+  background: #1f2f3b;
+}
+
+.site-nav .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  color: #dbe5ea;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-bottom: 3px solid transparent;
+}
+
+.site-nav a:hover {
+  color: white;
+}
+
+.site-nav a[aria-current="page"] {
+  color: white;
+  border-bottom-color: var(--stamp);
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--ink);
+  color: #c4d0d7;
+  padding: 1.2rem 0;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+  max-width: none;
+}
+
+.site-footer a {
+  color: white;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button.secondary:hover {
+  background: #e2efec;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: 600;
+}
+
+input, select {
+  padding: 0.6rem 0.7rem;
+  border: 1.5px solid #8ea19b;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  margin: 0;
+}
+
+.message {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: #e2efec;
+  border: 1px solid var(--accent);
+}
+
+.message.warn {
+  background: #fbefd2;
+  border-color: #c9951a;
+}
+
+/* Home page */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.hero p {
+  font-size: 1.1rem;
+}
+
+.stamp-card {
+  margin: 0;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.stamp-card figcaption {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+.stamp-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.stamp-grid li {
+  aspect-ratio: 1;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.stamp-grid li.done {
+  background: var(--stamp);
+  border-color: var(--ink);
+}
+
+.stamp-grid li.today {
+  border: 2px dashed var(--ink);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.steps li {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Habits page */
+.habit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.habit-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.habit-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.habit-card.selected {
+  border: 2px solid var(--accent);
+}
+
+/* Dashboard */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress {
+  width: 100%;
+  height: 14px;
+  background: #dfe8e5;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 0.6rem;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.status-grid p {
+  margin: 0 0 0.6rem;
+}
+
+.calendar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+.calendar li {
+  text-align: center;
+  padding: 0.7rem 0;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font-size: 0.9rem;
+}
+
+.calendar li.done {
+  background: var(--stamp);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.calendar li.today {
+  border: 2px dashed var(--ink);
+  font-weight: bold;
+}
+
+.calendar li.missed {
+  background: var(--miss);
+}
+
+.legend {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.demo-tools {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.demo-tools button {
+  font: inherit;
+  margin-right: 0.5rem;
+}
+
+/* Focus room */
+.timer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.timer-display {
+  font-family: var(--font-head);
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.length-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.length-options .button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.timer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.goal-banner {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eef3f1;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* Mobile view */
+@media (max-width: 760px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero,
+  .steps,
+  .habit-cards,
+  .form-grid,
+  .status-grid,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .timer-display {
+    font-size: 3rem;
+  }
+
+  .site-nav a {
+    padding: 0.6rem 0.7rem;
+  }
+}
